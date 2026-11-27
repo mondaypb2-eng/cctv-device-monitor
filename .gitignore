@@ -1,0 +1,21 @@
+# Flutter build output
+device-monitor/flutter_application_1/build/
+device-monitor/flutter_application_1/.dart_tool/
+device-monitor/flutter_application_1/.idea/
+*.iml
+
+# Third-party binaries (download separately)
+Mediamtx/
+nssm-2.24/
+
+# Local config with real credentials
+mediamtx.yml
+.env*
+*.log
+
+# Original template with real data
+*.original.xlsx
+
+# Project report (contains real device data — publish a redacted version only)
+*.docx
+*.pdf

@@ -1,0 +1,116 @@
+/* พื้นฐานและ Reset */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f5f7fa;
+    color: #222;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 50px auto;
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 30px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* หัวเรื่อง */
+h2 {
+    text-align: center;
+    color: #2b2d42;
+    margin-bottom: 25px;
+}
+
+/* ตาราง */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    border: none;
+}
+
+table thead {
+    background-color: #3f37c9;
+    color: white;
+}
+
+table th,
+table td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+    font-size: 15px;
+}
+
+table tbody tr:hover {
+    background-color: #f1f3f5;
+}
+
+table td {
+    color: #2c3e50;
+}
+
+/* Responsive สำหรับมือถือและแท็บเล็ต */
+@media screen and (max-width: 768px) {
+    .container {
+        padding: 8px;
+        margin: 16px 2px;
+    }
+    table,
+    thead,
+    tbody,
+    th,
+    td,
+    tr {
+        display: block;
+        width: 100%;
+    }
+    thead {
+        display: none;
+    }
+    tr {
+        margin-bottom: 18px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        background: #fff;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        padding-bottom: 4px;
+    }
+    td {
+        padding: 13px 10px 10px 44%;
+        text-align: right;
+        position: relative;
+        min-height: 42px;
+        word-break: break-word;
+        font-size: 1rem;
+    }
+    td::before {
+        content: attr(data-label);
+        position: absolute;
+        left: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-weight: bold;
+        color: #5a5a5a;
+        text-align: left;
+        white-space: nowrap;
+        font-size: 0.98rem;
+        pointer-events: none;
+    }
+    td[data-label] {
+        max-width: 60vw;
+        overflow-wrap: anywhere;
+    }
+}
+
+/* เพิ่มเติมรองรับจอเล็กพิเศษ (มือถือ 375px) */
+@media screen and (max-width: 450px) {
+    .container {
+        padding: 2px;
+        margin: 5px 0;
+    }
+    td, td::before {
+        font-size: 0.97rem;
+    }
+}

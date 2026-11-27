@@ -1,0 +1,266 @@
+:root {
+    --primary-color: #4361ee;
+    --secondary-color: #3f37c9;
+    --accent-color: #4cc9f0;
+    --light-color: #f8f9fa;
+    --dark-color: #212529;
+    --success-color: #4bb543;
+    --warning-color: #ffcc00;
+    --danger-color: #f44336;
+    --border-radius: 8px;
+    --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --transition: all 0.3s ease;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f5f7fa;
+    color: var(--dark-color);
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+}
+
+.dashboard-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+.main-content {
+    flex: 1;
+    padding: 20px;
+    margin-left: 250px;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.page-header h1 {
+    font-size: 24px;
+    color: var(--primary-color);
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.card {
+    background: white;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    margin-bottom: 24px;
+    overflow: hidden;
+    transition: var(--transition);
+}
+
+.card:hover {
+    box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+}
+
+.card-header {
+    padding: 16px 24px;
+    background-color: var(--primary-color);
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.card-header h2 {
+    margin: 0;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.device-info {
+    display: flex;
+    gap: 20px;
+    font-size: 14px;
+}
+
+.device-info span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 4px 10px;
+    border-radius: 20px;
+}
+
+.status-online {
+    background-color: var(--success-color) !important;
+}
+
+.status-offline {
+    background-color: var(--danger-color) !important;
+}
+
+.card-body {
+    padding: 0;
+}
+
+#map-container {
+    height: 600px;
+    width: 100%;
+    border-radius: 0 0 var(--border-radius) var(--border-radius);
+}
+
+.map-info-window {
+    min-width: 360px;
+    max-width: 480px;
+    font-size: 1.07rem;
+    padding: 12px 16px 8px 16px;
+    line-height: 1.55;
+}
+.leaflet-popup-content {
+    width: auto !important;
+    margin: 0;
+    padding: 0;
+}
+.popup-video-wrapper video {
+    width: 100% !important;
+    max-width: 420px;
+    height: auto;
+    border-radius: 10px;
+    margin-top: 10px;
+}
+.map-info-window h3 {
+    margin: 0 0 8px 0;
+    color: var(--primary-color);
+    font-size: 16px;
+}
+
+.map-info-window p {
+    margin: 6px 0;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 14px;
+}
+
+.btn-back {
+    background: var(--secondary-color);
+    color: white;
+    padding: 8px 16px;
+    border-radius: var(--border-radius);
+    text-decoration: none;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: var(--transition);
+}
+
+.btn-back:hover {
+    background: var(--primary-color);
+}
+
+@media (max-width: 768px) {
+    .dashboard-container {
+        flex-direction: column;
+    }
+    
+    .main-content {
+        margin-left: 0;
+        padding: 15px;
+    }
+    
+    #map-container {
+        height: 400px;
+    }
+    
+    .device-info {
+        flex-direction: column;
+        gap: 8px;
+        width: 100%;
+        margin-top: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .dashboard-container {
+        flex-direction: column;
+        min-height: unset;
+    }
+
+    .main-content {
+        padding: 6px;
+        margin-left: 0;
+    }
+
+    .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 7px;
+        padding-bottom: 10px;
+    }
+
+    .page-header h1 {
+        font-size: 1.11rem;
+        gap: 6px;
+    }
+
+    .card {
+        margin-bottom: 13px;
+        border-radius: 7px;
+    }
+    .card-header {
+        padding: 12px 10px;
+        font-size: 1rem;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+    }
+    .card-header h2 {
+        font-size: 1rem;
+        gap: 5px;
+    }
+    .device-info {
+        flex-direction: column;
+        gap: 5px;
+        font-size: 13px;
+        margin-top: 5px;
+        width: 100%;
+    }
+    .card-body {
+        padding: 8px;
+    }
+    #map-container {
+        height: 240px;
+        border-radius: 0 0 7px 7px;
+    }
+    .map-info-window {
+        min-width: 95vw;
+        max-width: 100vw;
+        font-size: 0.99rem;
+        padding: 7px 6px 6px 8px;
+    }
+    .popup-video-wrapper video {
+        max-width: 99vw;
+        border-radius: 7px;
+    }
+    .btn-back {
+        font-size: 0.99rem;
+        padding: 7px 12px;
+        gap: 4px;
+        border-radius: 6px;
+    }
+    /* เผื่อ info window เลื่อนข้าง */
+    .leaflet-popup-content {
+        width: 95vw !important;
+        min-width: unset;
+        max-width: unset;
+        margin: 0;
+        padding: 0;
+    }
+}

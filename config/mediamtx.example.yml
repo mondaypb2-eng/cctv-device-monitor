@@ -1,0 +1,4 @@
+paths:
+  camera_name:
+    source: rtsp://USERNAME:PASSWORD@CAMERA_IP:554/Streaming/Channels/101
+    sourceOnDemand: yes
